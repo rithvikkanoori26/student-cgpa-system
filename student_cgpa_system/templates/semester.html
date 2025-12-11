@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card shadow p-4">
+    <h2 class="text-center mb-4">🎓 Student Semester GPA Calculator</h2>
+
+    <form method="post">
+        {% for i in range(1,9) %}
+        <div class="row mb-3">
+            <div class="col">
+                <input type="text" class="form-control" name="subject{{i}}" placeholder="Subject {{i}}">
+            </div>
+            <div class="col">
+                <input type="number" class="form-control" name="marks{{i}}" placeholder="Marks">
+            </div>
+            <div class="col">
+                <input type="number" class="form-control" name="credit{{i}}" placeholder="Credits">
+            </div>
+            <div class="col">
+                <input type="number" class="form-control" name="pass{{i}}" placeholder="Pass Marks">
+            </div>
+        </div>
+        {% endfor %}
+
+        <div class="text-center">
+            <button class="btn btn-primary px-5 mt-3">✅ Calculate GPA</button>
+        </div>
+    </form>
+
+    {% if gpa %}
+        <hr>
+        <h3 class="text-success text-center">Your Semester GPA: {{ gpa }}</h3>
+
+        <table class="table table-bordered mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Subject</th>
+                    <th>Status</th>
+                    <th>Grade Point</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for s, r, gp in results %}
+                <tr>
+                    <td>{{ s }}</td>
+                    <td>{{ r }}</td>
+                    <td>{{ gp }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="alert alert-info text-center">
+            {{ performance }}
+        </div>
+
+        <h4 class="mt-4">🔥 Personalized Motivation</h4>
+        {% if motivation %}
+            {% for sub, msg in motivation.items() %}
+                <div class="alert alert-danger">
+                    ❌ <strong>{{ sub }}:</strong> {{ msg }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-success">
+                ✅ No failed subjects! Excellent work 🎉
+            </div>
+        {% endif %}
+
+        <div class="text-center mt-3">
+            <a href="{{ url_for('download_report') }}" class="btn btn-outline-secondary">
+                📄 Download PDF Report
+            </a>
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

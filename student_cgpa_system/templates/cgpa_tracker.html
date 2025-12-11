@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow p-4">
+    <h2 class="text-center mb-4">🧮 CGPA Tracker (8 Semesters)</h2>
+
+    <form method="post">
+        {% for i in range(1,9) %}
+        <div class="row mb-2">
+            <div class="col">
+                <label>Semester {{ i }} GPA</label>
+                <input type="number" step="0.01" class="form-control" name="sem_gpa{{i}}">
+            </div>
+            <div class="col">
+                <label>Semester {{ i }} Credits</label>
+                <input type="number" step="0.5" class="form-control" name="sem_credit{{i}}">
+            </div>
+        </div>
+        {% endfor %}
+        <div class="text-center mt-3">
+            <button class="btn btn-primary px-5">Calculate CGPA</button>
+        </div>
+    </form>
+
+    {% if overall_cgpa is not none %}
+        <hr>
+        <h3 class="text-center text-success">Overall CGPA: {{ overall_cgpa }}</h3>
+
+        <canvas id="cgpaChart" class="mt-4"></canvas>
+
+        <script>
+            const labels = {{ list(range(1, sem_gpas|length + 1)) | tojson }};
+            const data = {{ sem_gpas | tojson }};
+
+            if (data.length > 0) {
+                new Chart(document.getElementById('cgpaChart'), {
+                    type: 'line',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Semester GPA',
+                            data: data,
+                            tension: 0.3
+                        }]
+                    }
+                });
+            }
+        </script>
+    {% endif %}
+</div>
+{% endblock %}
